@@ -1,0 +1,93 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="bg-breathe"></view>
+  
+  <!-- Stage 1: Tag Selection -->
+  <view wx:if="{{stage === 1}}" class="stage stage-1">
+    <text class="title">命运的回声</text>
+    <text class="subtitle">选择你当下的磁场频率</text>
+    
+    <view class="tags">
+      <button class="tag-btn" bindtap="selectTag" data-tag="滯" data-desc="事业停滞、财富受阻、动力缺失">
+        <text class="tag-main">【 滞 】</text>
+        <text class="tag-sub">事业停滞 · 财富受阻 · 动力缺失</text>
+      </button>
+      
+      <button class="tag-btn" bindtap="selectTag" data-tag="繫" data-desc="感情纠结、人际执念难断">
+        <text class="tag-main">【 繫 】</text>
+        <text class="tag-sub">感情纠结 · 人际执念 · 难以放手</text>
+      </button>
+      
+      <button class="tag-btn" bindtap="selectTag" data-tag="躁" data-desc="未来焦虑、身心不安、决策混乱">
+        <text class="tag-main">【 躁 】</text>
+        <text class="tag-sub">未来焦虑 · 身心不安 · 决策混乱</text>
+      </button>
+    </view>
+  </view>
+  
+  <!-- Stage 2: Question Input -->
+  <view wx:if="{{stage === 2}}" class="stage stage-2">
+    <text class="selected-tag">当前频率：【{{tag}}】 - {{tagDesc}}</text>
+    <text class="title-2">此处无人窥探，\n请写下你当下最想破解的困局。</text>
+    
+    <textarea 
+      class="question-input" 
+      placeholder="例如：我不知道这段感情该不该继续... (至少10个字)"
+      bindinput="onInput"
+      maxlength="-1"
+    ></textarea>
+    <text class="char-count">{{charCount}} / 10</text>
+    
+    <button class="next-btn {{canProceed ? '' : 'disabled'}}" bindtap="goToRitual">
+      寻求回响
+    </button>
+  </view>
+  
+  <!-- Stage 3: Shake Ritual -->
+  <view wx:if="{{stage === 3}}" class="stage stage-3">
+    <text class="title-2">你的问题已刻入频率。\n请摇晃设备，抽取命运的定调。</text>
+    
+    <view class="stick-container {{isShaking ? 'shake' : ''}}" bindtap="shakeDevice">
+      <view class="stick stick-1"></view>
+      <view class="stick stick-2"></view>
+      <view class="stick stick-3"></view>
+      <text class="shake-hint">点击摇晃</text>
+    </view>
+    
+    <text class="hint-text">万物皆有定数\n摇晃将导出同一结果</text>
+  </view>
+  
+  <!-- Stage 4: Loading -->
+  <view wx:if="{{stage === 4}}" class="stage stage-4">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">{{loadingText}}</text>
+  </view>
+  
+  <!-- Stage 5: Result -->
+  <view wx:if="{{stage === 5}}" class="stage stage-5">
+    <view class="result-card">
+      <view class="lot-result {{lotClass}}">{{lotResult}}</view>
+      
+      <view class="result-section">
+        <text class="result-label">境遇映射</text>
+        <text class="result-content">{{result.resonance}}</text>
+      </view>
+      
+      <view class="result-section warning">
+        <text class="result-label">要注意的事</text>
+        <text class="result-content">{{result.warning}}</text>
+      </view>
+      
+      <view class="result-section solution">
+        <text class="result-label">化解之法</text>
+        <text class="result-content">{{result.solution}}</text>
+      </view>
+    </view>
+    
+    <button class="cta-btn" bindtap="redirectToPaid">
+      {{ctaText}}
+    </button>
+    
+    <button class="reset-btn" bindtap="resetApp">重新感应 (仅限新问题)</button>
+  </view>
+</view>
